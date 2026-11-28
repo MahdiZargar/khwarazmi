@@ -231,7 +231,7 @@ function renderHero() {
 function hGo(n, dir) {
   const next = (n + hslides.length) % hslides.length;
   if (next === cur) return;
-  if (hCleanup) { clearTimeout(hCleanup.t); hCleanup.el.classList.remove("is-active", "under"); hCleanup = null; }
+  if (hCleanup) { clearTimeout(hCleanup.t); hCleanup.el.classList.remove("is-active", "under", "is-turning"); hCleanup.el.querySelector(".hcurl-sheet")?.remove(); hCleanup = null; }
   pauseAllVideos();
   slider.classList.toggle("alt", dir < 0);
   const prev = cur;
@@ -239,15 +239,31 @@ function hGo(n, dir) {
   setHeroFilter(cur);
   const ps = hslides[prev], ns = hslides[cur];
   // اسلاید جدید زیر صفحهٔ فعلی قرار می‌گیرد و صفحهٔ قبلی با پرسپکتیو ورق می‌خورد
+  ps.querySelector(".hcurl-sheet")?.remove();
+  const sourceMedia = ps.querySelector(":scope > img, :scope > video");
+  if (sourceMedia) {
+    const curl = document.createElement("div");
+    curl.className = "hcurl-sheet";
+    const copy = sourceMedia.cloneNode(true);
+    copy.removeAttribute("id");
+    if (copy.tagName === "VIDEO") {
+      copy.muted = true;
+      copy.pause();
+      try { copy.currentTime = sourceMedia.currentTime || 0; } catch {}
+    }
+    curl.appendChild(copy);
+    ps.appendChild(curl);
+  }
   ps.classList.add("is-turning");
   ns.classList.remove("is-active", "under", "is-turning");
   void ns.offsetWidth;
   ns.classList.add("is-active", "under");
   hCleanup = { el: ps, t: setTimeout(() => {
     ps.classList.remove("is-active", "under", "is-turning");
+    ps.querySelector(".hcurl-sheet")?.remove();
     ns.classList.remove("under");
     hCleanup = null;
-  }, 1760) };
+  }, 1800) };
   hdots.forEach((d, i) => {
     d.classList.remove("on");
     if (i === cur) {
