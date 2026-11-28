@@ -1589,7 +1589,7 @@ function finish() {
   document.body.classList.add("is-loaded");
   heroStart();
   moveInd($(".wtab.active"));
-  setTimeout(() => { const p = $("#preloader"); if (p) p.remove(); }, 1000);
+  setTimeout(() => { const p = $("#preloader"); if (p) p.remove(); }, 1450);
 }
 window.addEventListener("load", finish);
 setTimeout(finish, 2000);
