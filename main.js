@@ -262,17 +262,17 @@ function runHeroPageTurn(oldSlide, newSlide, direction, done) {
   const ctx = canvas.getContext("2d", { alpha:true });
   const texture = document.createElement("canvas");
   const tx = texture.getContext("2d", { alpha:false });
-  const cols = 34, rows = 24, duration = 1720;
+  const cols = 34, rows = 24, duration = 2800;
   let raf = 0, started = 0, width = 0, height = 0, dpr = 1, finished = false;
   const point = (x,y,p) => {
-    const mirrored = direction < 0 ? 1-x : x;
+    const mirrored = x;
     const diagonal = (mirrored + (1-y)) * .5;
     const front = p * 1.08;
     const depth = Math.max(0, front-diagonal);
     const radius = .34;
     const angle = Math.min(Math.PI, depth/radius*Math.PI);
     const curl = depth > 0;
-    const normal = direction < 0 ? -1 : 1;
+    const normal = 1;
     const lift = curl ? radius*(1-Math.cos(angle))*.72 : 0;
     const travel = Math.max(0,depth-radius)*2.15;
     const z = curl ? radius*Math.sin(angle) : 0;
