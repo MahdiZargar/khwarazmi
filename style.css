@@ -2372,3 +2372,79 @@ body.is-loaded #preloader .pre-sheet::after{
   .hero-sweep{animation:none!important}
   .hslide-tint::after{display:none}
 }
+
+
+/* ═══ Hero Page Turn — انتقال سه‌بعدی ورق‌خوردن اسلایدها ═══ */
+#heroSlider{
+  perspective:2200px;
+  perspective-origin:50% 50%;
+  transform-style:preserve-3d;
+  isolation:isolate;
+}
+#heroSlider .hslide{
+  clip-path:none!important;
+  opacity:0;
+  visibility:hidden;
+  transform:none;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  transition:none;
+  will-change:transform;
+}
+#heroSlider .hslide.is-active{
+  opacity:1;
+  visibility:visible;
+  z-index:2;
+}
+#heroSlider .hslide.is-active.under{
+  z-index:1;
+}
+#heroSlider .hslide.is-turning{
+  opacity:1;
+  visibility:visible;
+  z-index:4;
+  transform:rotateY(-168deg);
+  transform-origin:right center;
+  transition:transform 1.35s cubic-bezier(.68,.02,.22,1);
+  box-shadow:-26px 8px 48px rgba(2,8,24,.34);
+}
+#heroSlider.alt .hslide.is-turning{
+  transform:rotateY(168deg);
+  transform-origin:left center;
+  box-shadow:26px 8px 48px rgba(2,8,24,.34);
+}
+#heroSlider .hslide.is-turning::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:8;
+  pointer-events:none;
+  opacity:0;
+  background:linear-gradient(90deg,
+    rgba(8,15,34,.10) 0%,
+    rgba(245,248,255,.92) 48%,
+    rgba(190,201,222,.78) 100%);
+  transition:opacity .55s ease;
+}
+#heroSlider .hslide.is-turning::before{opacity:.82}
+#heroSlider .hslide.is-turning::after{
+  opacity:.22;
+}
+#heroSlider .hslide.is-active.under img,
+#heroSlider .hslide.is-active.under video{
+  animation:none!important;
+  transform:scale(1.035);
+}
+@media(max-width:767px){
+  #heroSlider{perspective:1500px}
+  #heroSlider .hslide.is-turning{transform:rotateY(-158deg)}
+  #heroSlider.alt .hslide.is-turning{transform:rotateY(158deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  #heroSlider .hslide.is-turning{
+    transition:opacity .2s ease!important;
+    transform:none!important;
+    box-shadow:none!important;
+  }
+  #heroSlider .hslide.is-turning::before{display:none}
+}
