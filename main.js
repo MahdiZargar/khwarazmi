@@ -247,7 +247,7 @@ function hGo(n, dir) {
     ps.classList.remove("is-active", "under", "is-turning");
     ns.classList.remove("under");
     hCleanup = null;
-  }, 1450) };
+  }, 1760) };
   hdots.forEach((d, i) => {
     d.classList.remove("on");
     if (i === cur) {
