@@ -304,7 +304,7 @@ function runHeroPageTurn(oldSlide, newSlide, direction, done) {
       const line=[];
       for(let x=0;x<=cols;x++){
         const u=x/cols,v=y/rows;
-        line.push({sx:u*width,sy:v*height,...point(u,v,eased)});
+        line.push({sx:u*texture.width,sy:v*texture.height,...point(u,v,eased)});
       }
       vertices.push(line);
     }
