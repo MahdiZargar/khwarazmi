@@ -259,17 +259,18 @@ function runHeroPageTurn(oldSlide, newSlide, direction, done) {
   const point = (x,y,p) => {
     const mirrored = direction < 0 ? 1-x : x;
     const diagonal = (mirrored + (1-y)) * .5;
-    const front = p * 1.42;
+    const front = p * 1.08;
     const depth = Math.max(0, front-diagonal);
     const radius = .34;
     const angle = Math.min(Math.PI, depth/radius*Math.PI);
     const curl = depth > 0;
     const normal = direction < 0 ? -1 : 1;
     const lift = curl ? radius*(1-Math.cos(angle))*.72 : 0;
+    const travel = Math.max(0,depth-radius)*2.15;
     const z = curl ? radius*Math.sin(angle) : 0;
     const perspective = 1/(1+z*.85);
-    let px = x*width + normal*lift*width*.72;
-    let py = y*height - lift*height*.72;
+    let px = x*width + normal*(lift+travel)*width*.72;
+    let py = y*height - (lift+travel)*height*.72;
     const scale = 1 + z*.16;
     px = width*.5 + (px-width*.5)*perspective*scale;
     py = height*.5 + (py-height*.5)*perspective*scale - z*height*.22;
