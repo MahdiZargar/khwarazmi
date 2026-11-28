@@ -2207,3 +2207,62 @@ body.is-loaded #preloader{
   transform:none;
   visibility:visible;
 }
+
+/* پیش‌بارگذار: بازشدن دو لنگه از مرکز مانند پرده */
+.pre-sheet{
+  transform:none;
+  transform-style:flat;
+  perspective:none;
+  background:transparent;
+}
+.pre-sheet::before,
+.pre-sheet::after{
+  content:"";
+  position:absolute;
+  top:0;
+  width:50.1%;
+  height:100%;
+  z-index:2;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.99),rgba(247,249,255,.99) 72%),
+    #fbfcff;
+  backface-visibility:visible;
+  transform:none;
+}
+.pre-sheet::before{
+  left:0;
+  right:auto;
+  transform-origin:left center;
+  box-shadow:inset -14px 0 28px rgba(30,41,75,.045);
+}
+.pre-sheet::after{
+  right:0;
+  left:auto;
+  box-shadow:inset 14px 0 28px rgba(30,41,75,.045);
+}
+.pre-sheet-edge{display:none}
+.pre-mark{
+  z-index:3;
+  transition:opacity .45s ease;
+}
+body.is-loaded #preloader .pre-mark{
+  opacity:0;
+}
+body.is-loaded #preloader .pre-sheet::before{
+  animation:preCurtainLeft 2.2s cubic-bezier(.76,0,.24,1) forwards;
+}
+body.is-loaded #preloader .pre-sheet::after{
+  animation:preCurtainRight 2.2s cubic-bezier(.76,0,.24,1) forwards;
+}
+@keyframes preCurtainLeft{
+  from{transform:translateX(0)}
+  to{transform:translateX(-101%)}
+}
+@keyframes preCurtainRight{
+  from{transform:translateX(0)}
+  to{transform:translateX(101%)}
+}
+@media(prefers-reduced-motion:reduce){
+  body.is-loaded #preloader .pre-sheet::before,
+  body.is-loaded #preloader .pre-sheet::after{animation-duration:.25s}
+}
