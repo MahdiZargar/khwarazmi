@@ -2141,3 +2141,63 @@ body.is-loaded .hd-logo{animation:hdDrop 2.1s .45s backwards}
   .fx-ring,.fx-wheel::after{animation:none}
   .fx-ph img,.fx-go{transition:none}
 }
+
+
+/* ── ورق‌خوردن صفحهٔ آغازین ── */
+#preloader{
+  background:transparent;
+  perspective:1800px;
+  perspective-origin:50% 50%;
+  overflow:hidden;
+  pointer-events:none;
+  transition:none;
+}
+.pre-sheet{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  transform-origin:right center;
+  transform:rotateY(0);
+  transform-style:preserve-3d;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.98),rgba(247,249,255,.98) 72%),
+    #fbfcff;
+  box-shadow:inset -18px 0 34px rgba(30,41,75,.045);
+  backface-visibility:hidden;
+}
+.pre-sheet::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(270deg,#e4e8f1 0%,#fff 7%,#f7f8fc 48%,#e9edf5 100%);
+  transform:rotateY(180deg);
+  backface-visibility:hidden;
+}
+.pre-sheet-edge{
+  position:absolute;
+  top:0;
+  right:0;
+  width:clamp(14px,2.2vw,30px);
+  height:100%;
+  background:linear-gradient(90deg,rgba(30,41,75,.13),rgba(255,255,255,.72) 36%,rgba(210,216,230,.48));
+  opacity:.7;
+  backface-visibility:hidden;
+}
+.pre-mark{position:relative;z-index:1}
+.pre-mark img{width:112px;height:112px}
+.pre-bar{margin-top:22px}
+body.is-loaded #preloader{visibility:visible}
+body.is-loaded #preloader .pre-sheet{
+  animation:prePageTurn 1.25s cubic-bezier(.72,0,.24,1) forwards;
+}
+@keyframes prePageTurn{
+  0%{transform:rotateY(0);box-shadow:0 0 0 rgba(15,23,42,0)}
+  35%{box-shadow:18px 0 42px rgba(15,23,42,.13)}
+  100%{transform:rotateY(-108deg);box-shadow:34px 0 58px rgba(15,23,42,.2)}
+}
+@media(prefers-reduced-motion:reduce){
+  body.is-loaded #preloader .pre-sheet{animation:prePageFade .25s ease forwards}
+  @keyframes prePageFade{to{opacity:0}}
+}
