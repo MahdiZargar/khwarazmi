@@ -2201,3 +2201,9 @@ body.is-loaded #preloader .pre-sheet{
   body.is-loaded #preloader .pre-sheet{animation:prePageFade .25s ease forwards}
   @keyframes prePageFade{to{opacity:0}}
 }
+
+/* اصلاح تداخل قانون قدیمی خروج پیش‌بارگذار با انیمیشن ورق‌خوردن */
+body.is-loaded #preloader{
+  transform:none;
+  visibility:visible;
+}
