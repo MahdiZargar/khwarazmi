@@ -2374,11 +2374,10 @@ body.is-loaded #preloader .pre-sheet::after{
 }
 
 
-/* ═══ Hero Page Turn — انتقال سه‌بعدی ورق‌خوردن اسلایدها ═══ */
+/* ═══ Hero Page Curl — ورق‌خوردن از گوشهٔ پایین با لبهٔ خمیده ═══ */
 #heroSlider{
-  perspective:2200px;
+  perspective:1800px;
   perspective-origin:50% 50%;
-  transform-style:preserve-3d;
   isolation:isolate;
 }
 #heroSlider .hslide{
@@ -2386,10 +2385,8 @@ body.is-loaded #preloader .pre-sheet::after{
   opacity:0;
   visibility:hidden;
   transform:none;
-  transform-style:preserve-3d;
-  backface-visibility:hidden;
   transition:none;
-  will-change:transform;
+  will-change:clip-path,transform,filter;
 }
 #heroSlider .hslide.is-active{
   opacity:1;
@@ -2403,15 +2400,9 @@ body.is-loaded #preloader .pre-sheet::after{
   opacity:1;
   visibility:visible;
   z-index:4;
-  transform:rotateY(-168deg);
-  transform-origin:right center;
-  transition:transform 1.35s cubic-bezier(.68,.02,.22,1);
-  box-shadow:-26px 8px 48px rgba(2,8,24,.34);
-}
-#heroSlider.alt .hslide.is-turning{
-  transform:rotateY(168deg);
-  transform-origin:left center;
-  box-shadow:26px 8px 48px rgba(2,8,24,.34);
+  transform-origin:100% 100%;
+  animation:heroPageCurl 1.38s cubic-bezier(.58,.02,.28,1) forwards;
+  pointer-events:none;
 }
 #heroSlider .hslide.is-turning::before{
   content:"";
@@ -2419,32 +2410,90 @@ body.is-loaded #preloader .pre-sheet::after{
   inset:0;
   z-index:8;
   pointer-events:none;
+  background:
+    radial-gradient(ellipse 20% 18% at 100% 100%,rgba(255,255,255,.98),rgba(224,233,246,.82) 24%,rgba(22,35,58,.28) 54%,transparent 76%),
+    linear-gradient(135deg,transparent 58%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.72) 99%);
   opacity:0;
-  background:linear-gradient(90deg,
-    rgba(8,15,34,.10) 0%,
-    rgba(245,248,255,.92) 48%,
-    rgba(190,201,222,.78) 100%);
-  transition:opacity .55s ease;
+  animation:heroCurlFace 1.38s ease-in-out forwards;
 }
-#heroSlider .hslide.is-turning::before{opacity:.82}
 #heroSlider .hslide.is-turning::after{
-  opacity:.22;
+  z-index:7;
+  opacity:1;
+  background:
+    radial-gradient(ellipse 28% 22% at 100% 100%,rgba(0,0,0,.62),transparent 72%),
+    linear-gradient(135deg,transparent 55%,rgba(4,12,28,.26) 100%);
+  animation:heroCurlShadow 1.38s ease-in-out forwards;
 }
 #heroSlider .hslide.is-active.under img,
 #heroSlider .hslide.is-active.under video{
   animation:none!important;
-  transform:scale(1.035);
+  transform:scale(1.025);
+}
+@keyframes heroPageCurl{
+  0%{
+    clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+    transform:rotateX(0) rotateY(0) scale(1);
+    filter:brightness(1);
+  }
+  18%{
+    clip-path:polygon(0 0,100% 0,100% 78%,97% 82%,92% 87%,85% 91%,76% 94%,65% 97%,51% 99%,32% 100%,0 100%);
+    transform:rotateX(-5deg) rotateY(-3deg) scale(.995);
+    filter:brightness(1.04);
+  }
+  42%{
+    clip-path:polygon(0 0,100% 0,100% 35%,97% 40%,91% 47%,82% 55%,71% 64%,58% 73%,43% 82%,25% 91%,0 97%);
+    transform:rotateX(-11deg) rotateY(-7deg) scale(.985);
+    filter:brightness(1.09);
+  }
+  68%{
+    clip-path:polygon(0 0,100% 0,100% 0,96% 5%,89% 12%,78% 22%,64% 34%,48% 48%,31% 63%,14% 80%,0 91%);
+    transform:rotateX(-16deg) rotateY(-10deg) scale(.97);
+    filter:brightness(1.13);
+  }
+  100%{
+    clip-path:polygon(0 0,100% 0,100% 0,98% 1%,95% 3%,90% 6%,83% 10%,74% 15%,63% 21%,49% 29%,0 43%);
+    transform:rotateX(-20deg) rotateY(-13deg) scale(.94);
+    filter:brightness(1.16);
+  }
+}
+#heroSlider.alt .hslide.is-turning{
+  transform-origin:0 100%;
+  animation-name:heroPageCurlReverse;
+}
+#heroSlider.alt .hslide.is-turning::before{
+  background:
+    radial-gradient(ellipse 20% 18% at 0% 100%,rgba(255,255,255,.98),rgba(224,233,246,.82) 24%,rgba(22,35,58,.28) 54%,transparent 76%),
+    linear-gradient(225deg,transparent 58%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.72) 99%);
+}
+#heroSlider.alt .hslide.is-turning::after{
+  background:
+    radial-gradient(ellipse 28% 22% at 0% 100%,rgba(0,0,0,.62),transparent 72%),
+    linear-gradient(225deg,transparent 55%,rgba(4,12,28,.26) 100%);
+}
+@keyframes heroPageCurlReverse{
+  0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:rotateX(0) rotateY(0) scale(1);filter:brightness(1)}
+  18%{clip-path:polygon(0 0,100% 0,100% 100%,68% 100%,49% 99%,35% 97%,24% 94%,15% 91%,8% 87%,3% 82%,0 78%);transform:rotateX(-5deg) rotateY(3deg) scale(.995);filter:brightness(1.04)}
+  42%{clip-path:polygon(0 0,100% 0,100% 97%,75% 91%,57% 82%,42% 73%,29% 64%,18% 55%,9% 47%,3% 40%,0 35%);transform:rotateX(-11deg) rotateY(7deg) scale(.985);filter:brightness(1.09)}
+  68%{clip-path:polygon(0 0,100% 0,100% 91%,86% 80%,69% 63%,52% 48%,36% 34%,22% 22%,11% 12%,4% 5%,0 0);transform:rotateX(-16deg) rotateY(10deg) scale(.97);filter:brightness(1.13)}
+  100%{clip-path:polygon(0 0,100% 0,100% 43%,51% 29%,37% 21%,26% 15%,17% 10%,10% 6%,5% 3%,2% 1%,0 0);transform:rotateX(-20deg) rotateY(13deg) scale(.94);filter:brightness(1.16)}
+}
+@keyframes heroCurlFace{
+  0%,8%{opacity:0}
+  25%,72%{opacity:.92}
+  100%{opacity:.18}
+}
+@keyframes heroCurlShadow{
+  0%{opacity:0}
+  22%,72%{opacity:.9}
+  100%{opacity:0}
 }
 @media(max-width:767px){
-  #heroSlider{perspective:1500px}
-  #heroSlider .hslide.is-turning{transform:rotateY(-158deg)}
-  #heroSlider.alt .hslide.is-turning{transform:rotateY(158deg)}
+  #heroSlider{perspective:1300px}
+  #heroSlider .hslide.is-turning{animation-duration:1.2s}
+  #heroSlider.alt .hslide.is-turning{animation-duration:1.2s}
 }
 @media(prefers-reduced-motion:reduce){
-  #heroSlider .hslide.is-turning{
-    transition:opacity .2s ease!important;
-    transform:none!important;
-    box-shadow:none!important;
-  }
-  #heroSlider .hslide.is-turning::before{display:none}
+  #heroSlider .hslide.is-turning{animation:none!important;opacity:0!important}
+  #heroSlider .hslide.is-turning::before,
+  #heroSlider .hslide.is-turning::after{display:none!important}
 }
