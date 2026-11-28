@@ -1589,10 +1589,10 @@ function finish() {
   document.body.classList.add("is-loaded");
   heroStart();
   moveInd($(".wtab.active"));
-  setTimeout(() => { const p = $("#preloader"); if (p) p.remove(); }, 1450);
+  setTimeout(() => { const p = $("#preloader"); if (p) p.remove(); }, 6450);
 }
-window.addEventListener("load", finish);
-setTimeout(finish, 2000);
+// برای مشاهدهٔ کامل پیش‌نمایش، صفحهٔ آغازین حداقل ۱۰ ثانیه باقی می‌ماند.
+setTimeout(finish, 10000);
 
 
 /* ── برگزیدگان جشنواره‌ها — دیزاین نمونه v2 + تب/دکمه دستی ── */
