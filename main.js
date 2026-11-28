@@ -238,11 +238,16 @@ function hGo(n, dir) {
   cur = next;
   setHeroFilter(cur);
   const ps = hslides[prev], ns = hslides[cur];
-  ps.classList.add("under");
-  ns.classList.remove("is-active", "under");
+  // اسلاید جدید زیر صفحهٔ فعلی قرار می‌گیرد و صفحهٔ قبلی با پرسپکتیو ورق می‌خورد
+  ps.classList.add("is-turning");
+  ns.classList.remove("is-active", "under", "is-turning");
   void ns.offsetWidth;
-  ns.classList.add("is-active");
-  hCleanup = { el: ps, t: setTimeout(() => { ps.classList.remove("is-active", "under"); hCleanup = null; }, 1300) };
+  ns.classList.add("is-active", "under");
+  hCleanup = { el: ps, t: setTimeout(() => {
+    ps.classList.remove("is-active", "under", "is-turning");
+    ns.classList.remove("under");
+    hCleanup = null;
+  }, 1450) };
   hdots.forEach((d, i) => {
     d.classList.remove("on");
     if (i === cur) {
