@@ -247,6 +247,14 @@ function drawPageTriangle(ctx, texture, source, target) {
 function runHeroPageTurn(oldSlide, newSlide, direction, done) {
   const source = oldSlide.querySelector(":scope > img, :scope > video");
   if (!source) { done(); return; }
+  const waiting = source.tagName === "IMG" ? !source.complete : source.readyState < 2;
+  if (waiting) {
+    const eventName = source.tagName === "IMG" ? "load" : "loadeddata";
+    let cancelled = false;
+    const resume = () => { if (!cancelled) runHeroPageTurn(oldSlide,newSlide,direction,done); };
+    source.addEventListener(eventName,resume,{once:true});
+    return () => { cancelled=true;source.removeEventListener(eventName,resume); };
+  }
   const canvas = document.createElement("canvas");
   canvas.className = "hero-page-mesh";
   canvas.setAttribute("aria-hidden","true");
