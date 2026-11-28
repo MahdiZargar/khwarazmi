@@ -228,49 +228,146 @@ function renderHero() {
   hdots = $$(".hdot", heroDotsWrap);
   hdots.forEach((d, i) => d.addEventListener("click", () => hGo(i, i > cur ? 1 : -1)));
 }
+function drawPageTriangle(ctx, texture, source, target) {
+  const [s0,s1,s2] = source, [d0,d1,d2] = target;
+  const den = s0.x*(s1.y-s2.y)+s1.x*(s2.y-s0.y)+s2.x*(s0.y-s1.y);
+  if (Math.abs(den) < 0.0001) return;
+  const a = (d0.x*(s1.y-s2.y)+d1.x*(s2.y-s0.y)+d2.x*(s0.y-s1.y))/den;
+  const c = (d0.x*(s2.x-s1.x)+d1.x*(s0.x-s2.x)+d2.x*(s1.x-s0.x))/den;
+  const e = (d0.x*(s1.x*s2.y-s2.x*s1.y)+d1.x*(s2.x*s0.y-s0.x*s2.y)+d2.x*(s0.x*s1.y-s1.x*s0.y))/den;
+  const b = (d0.y*(s1.y-s2.y)+d1.y*(s2.y-s0.y)+d2.y*(s0.y-s1.y))/den;
+  const d = (d0.y*(s2.x-s1.x)+d1.y*(s0.x-s2.x)+d2.y*(s1.x-s0.x))/den;
+  const f = (d0.y*(s1.x*s2.y-s2.x*s1.y)+d1.y*(s2.x*s0.y-s0.x*s2.y)+d2.y*(s0.x*s1.y-s1.x*s0.y))/den;
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(d0.x,d0.y); ctx.lineTo(d1.x,d1.y); ctx.lineTo(d2.x,d2.y); ctx.closePath(); ctx.clip();
+  ctx.transform(a,b,c,d,e,f);
+  ctx.drawImage(texture,0,0);
+  ctx.restore();
+}
+function runHeroPageTurn(oldSlide, newSlide, direction, done) {
+  const source = oldSlide.querySelector(":scope > img, :scope > video");
+  if (!source) { done(); return; }
+  const canvas = document.createElement("canvas");
+  canvas.className = "hero-page-mesh";
+  canvas.setAttribute("aria-hidden","true");
+  slider.appendChild(canvas);
+  const ctx = canvas.getContext("2d", { alpha:true });
+  const texture = document.createElement("canvas");
+  const tx = texture.getContext("2d", { alpha:false });
+  const cols = 34, rows = 24, duration = 1720;
+  let raf = 0, started = 0, width = 0, height = 0, dpr = 1, finished = false;
+  const point = (x,y,p) => {
+    const mirrored = direction < 0 ? 1-x : x;
+    const diagonal = (mirrored + (1-y)) * .5;
+    const front = p * 1.42;
+    const depth = Math.max(0, front-diagonal);
+    const radius = .34;
+    const angle = Math.min(Math.PI, depth/radius*Math.PI);
+    const curl = depth > 0;
+    const normal = direction < 0 ? -1 : 1;
+    const lift = curl ? radius*(1-Math.cos(angle))*.72 : 0;
+    const z = curl ? radius*Math.sin(angle) : 0;
+    const perspective = 1/(1+z*.85);
+    let px = x*width + normal*lift*width*.72;
+    let py = y*height - lift*height*.72;
+    const scale = 1 + z*.16;
+    px = width*.5 + (px-width*.5)*perspective*scale;
+    py = height*.5 + (py-height*.5)*perspective*scale - z*height*.22;
+    return {x:px,y:py,z,angle,diagonal};
+  };
+  const paint = now => {
+    if (finished) return;
+    if (!started) started = now;
+    const progress = Math.min(1,(now-started)/duration);
+    const eased = 1-Math.pow(1-progress,3);
+    const vw = slider.clientWidth, vh = slider.clientHeight;
+    if (!vw || !vh) { raf=requestAnimationFrame(paint); return; }
+    dpr = Math.min(window.devicePixelRatio||1,1.7);
+    if (width !== vw || height !== vh) {
+      width=vw;height=vh;
+      canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+      canvas.style.width=width+"px";canvas.style.height=height+"px";
+      texture.width=Math.round(width*dpr);texture.height=Math.round(height*dpr);
+    }
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    tx.setTransform(dpr,0,0,dpr,0,0);
+    tx.clearRect(0,0,width,height);
+    const sw=source.videoWidth||source.naturalWidth||width;
+    const sh=source.videoHeight||source.naturalHeight||height;
+    if (sw && sh) {
+      const scale=Math.max(width/sw,height/sh), dw=sw*scale, dh=sh*scale;
+      try { tx.drawImage(source,(width-dw)/2,(height-dh)/2,dw,dh); } catch {}
+    }
+    ctx.clearRect(0,0,width,height);
+    const vertices=[];
+    for(let y=0;y<=rows;y++){
+      const line=[];
+      for(let x=0;x<=cols;x++){
+        const u=x/cols,v=y/rows;
+        line.push({sx:u*width,sy:v*height,...point(u,v,eased)});
+      }
+      vertices.push(line);
+    }
+    for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){
+      const a=vertices[y][x],b=vertices[y][x+1],c=vertices[y+1][x],d=vertices[y+1][x+1];
+      drawPageTriangle(ctx,texture,[{x:a.sx,y:a.sy},{x:b.sx,y:b.sy},{x:c.sx,y:c.sy}],[a,b,c]);
+      drawPageTriangle(ctx,texture,[{x:b.sx,y:b.sy},{x:d.sx,y:d.sy},{x:c.sx,y:c.sy}],[b,d,c]);
+    }
+    // سایهٔ نرم در امتداد جبههٔ خمیدگی، نه روی کل تصویر
+    const frontX = direction < 0 ? width*(1-eased*.82) : width*eased*.82;
+    const frontY = height*(1-eased*.82);
+    const shadow=ctx.createLinearGradient(frontX-46,frontY+46,frontX+46,frontY-46);
+    shadow.addColorStop(0,"rgba(4,12,28,0)");
+    shadow.addColorStop(.48,"rgba(4,12,28,.26)");
+    shadow.addColorStop(.58,"rgba(255,255,255,.32)");
+    shadow.addColorStop(1,"rgba(4,12,28,0)");
+    ctx.globalCompositeOperation="source-atop";
+    ctx.fillStyle=shadow;ctx.fillRect(0,0,width,height);
+    ctx.globalCompositeOperation="source-over";
+    if(progress<1) raf=requestAnimationFrame(paint);
+    else {
+      finished=true;
+      cancelAnimationFrame(raf);
+      canvas.remove();
+      done();
+    }
+  };
+  raf=requestAnimationFrame(paint);
+  return () => { finished=true;cancelAnimationFrame(raf);canvas.remove(); };
+}
 function hGo(n, dir) {
   const next = (n + hslides.length) % hslides.length;
   if (next === cur) return;
-  if (hCleanup) { clearTimeout(hCleanup.t); hCleanup.el.classList.remove("is-active", "under", "is-turning"); hCleanup.el.querySelector(".hcurl-sheet")?.remove(); hCleanup = null; }
-  pauseAllVideos();
-  slider.classList.toggle("alt", dir < 0);
-  const prev = cur;
-  cur = next;
-  setHeroFilter(cur);
-  const ps = hslides[prev], ns = hslides[cur];
-  // اسلاید جدید زیر صفحهٔ فعلی قرار می‌گیرد و صفحهٔ قبلی با پرسپکتیو ورق می‌خورد
-  ps.querySelector(".hcurl-sheet")?.remove();
-  const sourceMedia = ps.querySelector(":scope > img, :scope > video");
-  if (sourceMedia) {
-    const curl = document.createElement("div");
-    curl.className = "hcurl-sheet";
-    const copy = sourceMedia.cloneNode(true);
-    copy.removeAttribute("id");
-    if (copy.tagName === "VIDEO") {
-      copy.muted = true;
-      copy.pause();
-      try { copy.currentTime = sourceMedia.currentTime || 0; } catch {}
-    }
-    curl.appendChild(copy);
-    ps.appendChild(curl);
-  }
-  ps.classList.add("is-turning");
-  ns.classList.remove("is-active", "under", "is-turning");
-  void ns.offsetWidth;
-  ns.classList.add("is-active", "under");
-  hCleanup = { el: ps, t: setTimeout(() => {
-    ps.classList.remove("is-active", "under", "is-turning");
-    ps.querySelector(".hcurl-sheet")?.remove();
-    ns.classList.remove("under");
+  if (hCleanup) {
+    clearTimeout(hCleanup.t);
+    hCleanup.cancel?.();
+    hCleanup.el.classList.remove("is-active","under","is-turning","mesh-hidden");
+    hCleanup.el.querySelector(".hcurl-sheet")?.remove();
     hCleanup = null;
-  }, 1800) };
-  hdots.forEach((d, i) => {
+  }
+  pauseAllVideos();
+  const prev=cur;
+  const ps=hslides[prev], ns=hslides[next];
+  cur=next;
+  setHeroFilter(cur);
+  ns.classList.remove("is-active","under","is-turning");
+  void ns.offsetWidth;
+  ns.classList.add("is-active","under");
+  ps.classList.add("is-active","is-turning","mesh-hidden");
+  const cancel=runHeroPageTurn(ps,ns,dir,()=>{
+    ps.classList.remove("is-active","under","is-turning","mesh-hidden");
+    ns.classList.remove("under");
+    hCleanup=null;
+  });
+  hCleanup={el:ps,cancel,t:setTimeout(()=>{
+    cancel?.();
+    ps.classList.remove("is-active","under","is-turning","mesh-hidden");
+    ns.classList.remove("under");
+    hCleanup=null;
+  },2100)};
+  hdots.forEach((d,i)=>{
     d.classList.remove("on");
-    if (i === cur) {
-      d.style.setProperty("--int", slideDuration(cur) + "ms");
-      void d.offsetWidth;
-      d.classList.add("on");
-    }
+    if(i===cur){d.style.setProperty("--int",slideDuration(cur)+"ms");void d.offsetWidth;d.classList.add("on");}
   });
   playActiveVideo();
   hSchedule();
