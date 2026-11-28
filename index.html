@@ -15,8 +15,8 @@
 <!-- ═══════════ پیش‌بارگذار ═══════════ -->
 <div id="preloader" aria-hidden="true">
   <div class="pre-mark">
-    <svg viewBox="0 0 48 48" fill="none"><path class="pre-path" d="M24 4 44 24 24 44 4 24Z" stroke="url(#pg)" stroke-width="2.5"/><circle class="pre-path" cx="24" cy="24" r="8" stroke="url(#pg)" stroke-width="2.5"/><circle cx="24" cy="6" r="3" fill="#06b6d4"/><defs><linearGradient id="pg" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#4f46e5"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg>
-    <span class="pre-word">خوارزمی</span>
+    <img src="logo.png" alt="">
+    <span class="pre-word">جشنواره بین المللی خوارزمی</span>
   </div>
   <div class="pre-bar"><i></i></div>
 </div>
@@ -31,7 +31,7 @@
 <!-- ═══════════ ۲-۱ هدر مینیمال ═══════════ -->
 <header id="siteHeader">
   <a class="hd-logo" href="#hero" data-nav="#hero" aria-label="جشنواره بین‌المللی خوارزمی">
-    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4 44 24 24 44 4 24Z" stroke="url(#lg)" stroke-width="2.5"/><circle cx="24" cy="24" r="8" stroke="url(#lg)" stroke-width="2.5"/><circle cx="24" cy="6" r="3" fill="#06b6d4"/><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#4f46e5"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg>
+    <img src="Logo.png" height="60px">
     <span class="hd-word"><b>خوارزمی</b><small>جشنواره بین‌المللی</small></span>
   </a>
   <div class="hd-actions">
@@ -43,6 +43,11 @@
         <li><a class="dropdown-item" href="en/">English</a></li>
       </ul>
     </div>
+    <a class="hd-cta" id="btnAuth" href="#" aria-label="ثبت‌نام یا ورود به سامانه جشنواره">
+      <span class="hd-cta-orb" aria-hidden="true"><i class="bi bi-person-fill"></i></span>
+      <span class="hd-cta-txt">ثبت‌نام<em>/</em>ورود</span>
+      <i class="bi bi-arrow-left hd-cta-arr" aria-hidden="true"></i>
+    </a>
     <button class="hd-btn hd-burger" id="btnMenu" aria-label="فهرست" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -98,108 +103,131 @@
   </section>
 
   <!-- ═══ ۲-۳ نوار شاخص‌ها: روبان تایپی + نقشه مورب ═══ -->
-  <section class="scene mesh" id="essence" data-title="چرا خوارزمی" style="--acc:#8b5cf6;--acc2:#06b6d4">
+  <section class="scene mesh" id="essence" data-title="هویت جشنواره خوارزمی" style="--acc:#8b5cf6;--acc2:#06b6d4">
     <div class="orb orb-a loop" aria-hidden="true"></div><div class="orb orb-b loop" aria-hidden="true"></div>
     <div class="ess-ribbon" aria-hidden="true"><div class="ess-track loop"><span>نوآوری</span><span class="hollow">اختراع</span><span>فناوری</span><span class="hollow">آینده</span><span>نوآوری</span><span class="hollow">اختراع</span><span>فناوری</span><span class="hollow">آینده</span></div></div>
     <div class="container">
-      <div class="shead">
-        <div class="shead-t"><span class="chip" data-rv="up"><i class="bi bi-stars"></i> هویت جشنواره</span><h2 data-rv="mask" data-d="1">پنج ستونِ اعتبار خوارزمی</h2></div>
-        <p class="shead-sub" data-rv="up" data-d="2">مسیری که یک ایده را از آزمایشگاه به آینده می‌رساند.</p>
+      <div class="shead shead-stack">
+        <div class="shead-t"><h2 data-rv="mask" data-d="1">هویت جشنواره خوارزمی</h2></div>
+        <p class="shead-sub" data-rv="up" data-d="2">مرور دوره‌های پیشین؛ هر دوره روایتی از نوآوری و افتخار ملی است.</p>
       </div>
-      <div class="ess-map">
-        <svg viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="eg" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#8b5cf6"/><stop offset=".5" stop-color="#06b6d4"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
-          <path class="ess-base" d="M1056,94 C936,94 936,333 816,333 C696,333 696,114 576,114 C456,114 456,343 336,343 C216,343 216,156 96,156"/>
-          <path class="ess-draw" pathLength="1" d="M1056,94 C936,94 936,333 816,333 C696,333 696,114 576,114 C456,114 456,343 336,343 C216,343 216,156 96,156" stroke="url(#eg)"/>
-        </svg>
-        <div class="ess-tile" style="--x:88%;--y:18%;--tc:#8b5cf6;--d:0"><span class="et-dia"><i class="bi bi-award"></i></span><b>پیشینه و اعتبار</b><small>نزدیک به چهار دهه</small></div>
-        <div class="ess-tile" style="--x:68%;--y:64%;--tc:#06b6d4;--d:1"><span class="et-dia"><i class="bi bi-diagram-3"></i></span><b>گستردگی حوزه‌ها</b><small>میان‌رشته‌ای</small></div>
-        <div class="ess-tile" style="--x:48%;--y:22%;--tc:#f59e0b;--d:2"><span class="et-dia"><i class="bi bi-lightbulb"></i></span><b>نوآوری و پیشتازی</b><small>اختراعات روز</small></div>
-        <div class="ess-tile" style="--x:28%;--y:66%;--tc:#10b981;--d:3"><span class="et-dia"><i class="bi bi-clipboard-check"></i></span><b>داوری تخصصی</b><small>ارزیابی چندمرحله‌ای</small></div>
-        <div class="ess-tile" style="--x:8%;--y:30%;--tc:#f43f5e;--d:4"><span class="et-dia"><i class="bi bi-rocket-takeoff"></i></span><b>آینده‌نگری</b><small>فناوری‌های فردا</small></div>
+      <div class="years-wrap" data-rv="fade" data-d="2">
+        <div class="years-rail" id="yearsRail" tabindex="0" aria-label="دوره‌های جشنواره خوارزمی"></div>
+        <div class="years-meta"><span>برای دیدن دوره‌های قبل بکشید</span><span class="years-bar" aria-hidden="true"><i id="yearsProg"></i></span></div>
+        <div class="years-nav">
+          <button class="years-btn years-prev" aria-label="قبلی"><i class="bi bi-chevron-right"></i></button>
+          <button class="years-btn years-next" aria-label="بعدی"><i class="bi bi-chevron-left"></i></button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══ ۲-۴ معرفی جشنواره: لایه‌های پارالاکس ═══ -->
-  <section class="scene" id="about" data-title="درباره جشنواره" style="--acc:#4f46e5;--acc2:#06b6d4">
-    <div class="about-ghost ghost loop" aria-hidden="true">خوارزمی</div>
-    <div class="container"><div class="row align-items-center g-5">
-      <div class="col-lg-6">
-        <span class="chip" data-rv="up"><i class="bi bi-journal-text"></i> درباره جشنواره</span>
-        <h2 class="about-h" data-rv="mask" data-d="1">جایی که <em>ایده‌های بزرگ</em><br>به رسمیت می‌رسند</h2>
-        <p class="lead-p" data-rv="up" data-d="2">جشنواره بین‌المللی خوارزمی، کهن‌ترین و معتبرترین رویداد علمی و فناورانه ایران است؛ بستری برای شناسایی، ارزیابی و معرفی پژوهشگران، مخترعان و نوآورانی که مرزهای دانش را جابه‌جا می‌کنند — از آزمایشگاه‌های داخلی تا نهادهای علمی سراسر جهان.</p>
-        <div class="about-facts" data-rv="up" data-d="3">
-          <span><i class="bi bi-globe2"></i> پذیرش آثار بین‌المللی</span>
-          <span><i class="bi bi-cpu"></i> ۱۴ حوزه تخصصی</span>
-          <span><i class="bi bi-shield-check"></i> داوری مستقل</span>
-        </div>
-        <div class="about-cta" data-rv="up" data-d="4">
-          <a class="btn-kh" href="#" data-magnetic><span>بیشتر بدانید</span><i class="bi bi-arrow-left"></i></a>
-          <a class="more-link" href="#journey" data-nav="#journey">مسیر برگزاری <i class="bi bi-arrow-left"></i></a>
-        </div>
-      </div>
-      <div class="col-lg-6">
-        <div class="about-vis" id="aboutVis">
-          <div class="layer l-blob" data-depth="14" data-rv="zoom"><span class="floaty loop"></span></div>
-          <div class="layer l-img" data-depth="26" data-rv="end" data-d="1"><span class="floaty2 loop"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=900&q=80&auto=format&fit=crop" alt="پژوهش در آزمایشگاه" loading="lazy" decoding="async"></span></div>
-          <div class="layer l-card" data-depth="44" data-rv="start" data-d="2"><span class="floaty loop"><i class="bi bi-graph-up-arrow"></i><b>۳۸ دوره</b><small>افتخارآفرینی علمی</small></span></div>
-          <div class="about-ring loop" data-depth="10" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><defs><path id="cir" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#cir">KHWARIZMI INTERNATIONAL AWARD • INNOVATION • </textPath></text><circle cx="60" cy="60" r="12"/></svg>
+  <!-- ═══ ۲-۴ درباره جشنواره: پیام‌ها با اسکرول ═══ -->
+  <section class="scene about-scene" id="about" data-title="درباره جشنواره" style="--acc:#4f46e5;--acc2:#06b6d4">
+    <div class="about-sticky">
+      <div class="about-ghost ghost" aria-hidden="true">خوارزمی</div>
+      <div class="container">
+        <div class="about-layout">
+          <div class="about-copy">
+            <div class="about-progress" aria-hidden="true"><i id="aboutProg"></i></div>
+            <p class="about-role" id="aboutRole">پیام</p>
+            <h2 class="about-h" id="aboutTitle">درباره جشنواره</h2>
+            <blockquote class="about-text" id="aboutText"></blockquote>
+            <div class="about-author">
+              <img id="aboutThumb" src="pic.jpg" alt="">
+              <div>
+                <b id="aboutAuthor"></b>
+                <small id="aboutAuthorRole"></small>
+              </div>
+            </div>
+            <div class="about-nav">
+              <button type="button" class="about-btn" id="aboutPrev" aria-label="پیام قبلی"><i class="bi bi-chevron-right"></i></button>
+              <span class="about-count" id="aboutCount">۱ / ۵</span>
+              <button type="button" class="about-btn" id="aboutNext" aria-label="پیام بعدی"><i class="bi bi-chevron-left"></i></button>
+            </div>
+            <div class="about-cta">
+              <a class="btn-kh" href="#" data-magnetic><span>بیشتر بدانید</span><i class="bi bi-arrow-left"></i></a>
+            </div>
+          </div>
+          <div class="about-vis" id="aboutVis">
+            <div class="layer l-blob" data-depth="14"><span class="floaty loop"></span></div>
+            <div class="layer l-img" data-depth="26">
+              <span class="floaty2 loop"><img id="aboutMainImg" src="sazman.jpg" alt="جشنواره خوارزمی"></span>
+            </div>
+            <div class="layer l-card" data-depth="44">
+              <span class="floaty loop">
+                <img id="aboutCardImg" class="about-card-photo" src="pic.jpg" alt="">
+                <b id="aboutCardLabel">۳۸ دوره</b>
+              </span>
+            </div>
+            <div class="about-ring loop" data-depth="10" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><defs><path id="cir" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#cir">KHWARIZMI INTERNATIONAL AWARD • INNOVATION • </textPath></text><circle cx="60" cy="60" r="12"/></svg>
+            </div>
           </div>
         </div>
       </div>
-    </div></div>
+    </div>
   </section>
 
   <!-- ═══ ۲-۵ برگزیدگان: ریل پرتره با تب گروه‌ها ═══ -->
-  <section class="scene" id="winners" data-title="برگزیدگان" style="--acc:#f43f5e;--acc2:#f59e0b">
-    <div class="orb orb-c loop" aria-hidden="true"></div>
-    <div class="container">
-      <div class="shead">
-        <div class="shead-t"><span class="chip" data-rv="up"><i class="bi bi-people"></i> ستارگان جشنواره</span><h2 data-rv="mask" data-d="1">برگزیدگان دوره‌ها</h2></div>
-        <div class="wtabs" role="tablist" aria-label="گروه برگزیدگان" data-rv="up" data-d="2">
-          <span id="wtInd" aria-hidden="true"></span>
-          <button class="wtab active" role="tab" aria-selected="true" data-g="main">اصلی</button>
-          <button class="wtab" role="tab" aria-selected="false" data-g="young">جوان</button>
-          <button class="wtab" role="tab" aria-selected="false" data-g="intl">بین‌الملل</button>
-          <button class="wtab" role="tab" aria-selected="false" data-g="student">دانش‌آموزی</button>
+  <!-- ═══ برگزیدگان جشنواره‌ها (دیزاین تم v2 + کنترل دستی) ═══ -->
+  <section id="winners" class="scene pin fw-manual" data-title="برگزیدگان جشنواره‌ها" aria-label="برگزیدگان جشنواره‌ها" style="--n:1">
+    <div class="pin-frame">
+      <div class="pin-head">
+        <div class="pin-title">
+          <span class="eyebrow">۰۳ / برگزیدگان</span>
+          <h2>برگزیدگان جشنواره‌ها</h2>
+        </div>
+        <div class="pin-tabs" id="fwTabs" role="tablist" aria-label="دسته‌بندی برگزیدگان"></div>
+      </div>
+      <div class="pin-body">
+        <div class="pin-group is-active" id="fwStage"></div>
+      </div>
+      <div class="pin-counter fw-manual-nav" id="fwNav">
+        <button type="button" class="fw-mbtn" id="fwPrev" aria-label="قبلی">‹</button>
+        <span class="pin-current" id="fwCur">۰۱</span>
+        <span class="pin-total" id="fwTotal"> / ۰۱</span>
+        <button type="button" class="fw-mbtn" id="fwNext" aria-label="بعدی">›</button>
+        <div class="pin-progress"><i id="fwBar"></i></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ طرح‌های برگزیده — دو ردیف اسلاید مخالف ═══ -->
+  <section class="scene works-kh" id="projects" data-title="طرح‌های برگزیده" style="--acc:#0891b2;--acc2:#10b981">
+    <div class="works-kh-inner">
+      <div class="container">
+        <div class="shead">
+          <div class="shead-t"><h2 data-rv="mask" data-d="1">طرح‌های برگزیده</h2></div>
+          <p class="shead-sub" data-rv="up" data-d="2">برای دیدن مشخصات، روی هر طرح بزنید</p>
         </div>
       </div>
-      <div class="rail-wrap" data-rv="fade" data-d="2">
-        <div id="winRail" tabindex="0" aria-label="فهرست برگزیدگان"></div>
-        <div class="rail-nav"><button class="rail-btn rail-prev" aria-label="قبلی"><i class="bi bi-chevron-right"></i></button><button class="rail-btn rail-next" aria-label="بعدی"><i class="bi bi-chevron-left"></i></button></div>
+      <div class="works-kh-lanes" aria-label="گالری طرح‌های برگزیده">
+        <div class="works-lane works-lane-l" id="projLaneL"></div>
+        <div class="works-lane works-lane-r" id="projLaneR"></div>
       </div>
     </div>
   </section>
 
-  <!-- ═══ ۲-۶ طرح‌های برگزیده: موزاییک نامتقارن ═══ -->
-  <section class="scene gridlines" id="projects" data-title="طرح‌های برگزیده" style="--acc:#0891b2;--acc2:#10b981">
-    <div class="container">
-      <div class="shead">
-        <div class="shead-t"><span class="chip" data-rv="up"><i class="bi bi-boxes"></i> دستاوردها</span><h2 data-rv="mask" data-d="1">طرح‌هایی که مرزها را جابه‌جا کردند</h2></div>
-        <a class="more-link" href="#" data-rv="up" data-d="2">آرشیو طرح‌ها <i class="bi bi-arrow-left"></i></a>
-      </div>
-      <div id="projGrid"></div>
-    </div>
-  </section>
-
-  <!-- ═══ ۲-۷ جدول زمانی: مسیر مارپیچ متحرک ═══ -->
+  <!-- ═══ ۲-۷ جدول زمانی: مسیر زیگزاگی عمودی ═══ -->
   <section class="scene" id="journey" data-title="مسیر جشنواره" style="--acc:#f59e0b;--acc2:#f43f5e">
     <div class="container">
-      <div class="shead">
-        <div class="shead-t"><span class="chip" data-rv="up"><i class="bi bi-signpost-split"></i> نقشه راه</span><h2 data-rv="mask" data-d="1">از فراخوان تا اختتامیه</h2></div>
-        <p class="shead-sub" data-rv="up" data-d="2">اکنون در مرحله «ثبت‌نام» هستیم؛ مسیر را دنبال کنید.</p>
+      <div class="shead shead-stack">
+        <div class="shead-t"><h2 data-rv="up" data-d="1">مسیر جشنواره، قدم به قدم</h2></div>
+        <p class="shead-sub" data-rv="up" data-d="2">هر مرحله را انتخاب کنید تا تاریخ و جزئیاتش را ببینید.</p>
       </div>
-      <div class="t-wrap" id="tWrap">
-        <div class="t-stage" id="tStage">
-          <svg id="tSvg" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="tg" x1="1" y1="0" x2="0" y2="0"><stop stop-color="#f59e0b"/><stop offset="1" stop-color="#f43f5e"/></linearGradient></defs>
-            <path class="t-base" d="M1104,90 C1008,90 1008,210 912,210 C816,210 816,90 720,90 C624,90 624,210 528,210 C432,210 432,90 336,90 C234,90 234,210 120,210"/>
-            <path class="t-draw" pathLength="1" d="M1104,90 C1008,90 1008,210 912,210 C816,210 816,90 720,90 C624,90 624,210 528,210 C432,210 432,90 336,90 C234,90 234,210 120,210" stroke="url(#tg)"/>
+      <div class="tl-layout" id="tlLayout">
+        <article class="tl-detail" id="tlDetail" aria-live="polite" data-rv="start" data-d="3"></article>
+        <div class="tl-track" id="tlTrack">
+          <svg id="tlSvg" aria-hidden="true">
+            <defs><linearGradient id="tlg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="600"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#f43f5e"/></linearGradient></defs>
+            <path class="tl-base"/>
+            <path class="tl-fill" stroke="url(#tlg)"/>
           </svg>
-          <div id="tRunner" class="loop" aria-hidden="true"></div>
-          <div id="tNodes"></div>
+          <div id="tlNodes" role="list"></div>
+          <div class="tl-runner loop" id="tlRunner" aria-hidden="true"><i></i></div>
+          <div class="tl-comet loop" id="tlComet" aria-hidden="true"></div>
         </div>
       </div>
     </div>
@@ -210,7 +238,6 @@
     <div class="faq-ghost ghost" aria-hidden="true">؟</div>
     <div class="container"><div class="row g-5">
       <div class="col-lg-4">
-        <span class="chip" data-rv="up"><i class="bi bi-chat-square-text"></i> راهنمای سریع</span>
         <h2 data-rv="mask" data-d="1">پرسش‌های<br>متداول</h2>
         <p class="shead-sub mt-3" data-rv="up" data-d="2">پاسخ پرسش‌های پرتکرار را در چند ثانیه پیدا کنید.</p>
         <div id="faqChips" data-rv="up" data-d="3">
@@ -225,7 +252,7 @@
     </div></div>
   </section>
 
-  <!-- ═══ ۲-۹ شمارش معکوس: ساعت شنی + ارقام غلتان ═══ -->
+  <!-- ═══ ۲-۹ شمارش معکوس: ساعت شنی + ساعت ورق‌زن ═══ -->
   <section class="scene cd-scene" id="deadline" data-title="مهلت ثبت‌نام" style="--acc:#f43f5e;--acc2:#8b5cf6">
     <div class="cd-blob loop" aria-hidden="true"></div>
     <div class="container"><div class="row align-items-center g-5">
@@ -242,12 +269,12 @@
         </div>
       </div>
       <div class="col-lg-8">
-        <span class="chip" data-rv="up"><i class="bi bi-hourglass-split"></i> فرصت محدود</span>
         <h2 data-rv="mask" data-d="1"><span class="cd-live">تا پایان مهلت ثبت‌نام</span><span class="cd-end">مهلت ثبت‌نام به پایان رسید</span></h2>
         <p class="cd-date" data-rv="up" data-d="2"><i class="bi bi-calendar-event"></i> پایان مهلت: <b id="cdLabel"></b> — ساعت ۲۳:۵۹</p>
-        <div class="cd-grid" data-rv="up" data-d="3" role="timer" aria-label="شمارش معکوس">
-          <div class="cunit"><div class="cdigits" id="cdD"></div><span>روز</span></div><i class="cd-sep loop">:</i>
-          <div class="cunit"><div class="cdigits" id="cdH"></div><span>ساعت</span></div>
+        <div class="cd-grid" data-rv="up" data-d="3" role="timer" aria-live="off" aria-label="زمان باقی‌مانده تا پایان ثبت‌نام">
+          <div class="cd-unit" aria-hidden="true"><div class="cd-card" id="cdD"></div><span>روز</span></div>
+          <div class="cd-unit" aria-hidden="true"><div class="cd-card" id="cdH"></div><span>ساعت</span></div>
+          <div class="cd-unit" aria-hidden="true"><div class="cd-card" id="cdM"></div><span>دقیقه</span></div>
         </div>
         <div class="cd-cta" data-rv="up" data-d="4"><a class="btn-kh btn-lg-kh" href="#" data-magnetic><span>ثبت طرح در جشنواره</span><i class="bi bi-arrow-left"></i></a></div>
       </div>
@@ -255,25 +282,48 @@
   </section>
 
   <!-- ═══ ۲-۱۰ اخبار: چیدمان روزنامه‌ای + تیکر ═══ -->
-  <section class="scene" id="news" data-title="اخبار و اطلاعیه‌ها" style="--acc:#4f46e5;--acc2:#06b6d4">
+  <section class="scene mesh" id="news" data-title="اخبار و اطلاعیه‌ها" style="--acc:#4f46e5;--acc2:#06b6d4">
     <div class="container">
       <div class="shead">
-        <div class="shead-t"><span class="chip" data-rv="up"><i class="bi bi-newspaper"></i> تازگی‌ها</span><h2 data-rv="mask" data-d="1">اخبار و اطلاعیه‌ها</h2></div>
-        <a class="more-link" href="#" data-rv="up" data-d="2">همه اخبار <i class="bi bi-arrow-left"></i></a>
+        <div class="shead-t">
+          <h2 data-rv="up" data-d="1">آخرین اخبار</h2>
+          <p class="shead-sub" data-rv="up" data-d="2">تازه‌ترین اطلاعیه‌ها، گزارش‌ها و رویدادهای جشنواره</p>
+        </div>
+        <div class="news-ctl" data-rv="up" data-d="2">
+          <button type="button" class="nw-btn" id="newsPrev" aria-label="اخبار جدیدتر"><i class="bi bi-arrow-right"></i></button>
+          <button type="button" class="nw-btn" id="newsNext" aria-label="اخبار قدیمی‌تر"><i class="bi bi-arrow-left"></i></button>
+          <a class="more-link more-line" href="#">همه‌ی اخبار <i class="bi bi-arrow-up-left"></i></a>
+        </div>
       </div>
-      <div id="newsGrid"></div>
-      <div class="ticker" data-rv="fade" data-d="3"><span class="ticker-tag"><i class="bi bi-broadcast"></i> اطلاعیه‌ها</span><div class="ticker-view"><div id="tickerTrack" class="loop"></div></div></div>
+      <div class="news-rail" id="newsGrid" tabindex="0" role="region" aria-label="آخرین اخبار؛ برای دیدن اخبار بیشتر اسکرول کنید"></div>
+      <div class="news-foot" data-rv="fade" data-d="3">
+        <span class="news-count" id="newsCount" aria-live="polite"></span>
+        <div class="news-prog" aria-hidden="true"><i id="newsThumb"></i></div>
+      </div>
     </div>
   </section>
 
-  <!-- ═══ ۲-۱۱ فراخوان‌ها: بلیت فعال + رادار ═══ -->
-  <section class="scene mesh" id="calls" data-title="فراخوان‌ها" style="--acc:#8b5cf6;--acc2:#ec4899">
-    <div class="container">
-      <div class="shead">
-        <div class="shead-t"><span class="chip" data-rv="up"><i class="bi bi-megaphone"></i> فرصت مشارکت</span><h2 data-rv="mask" data-d="1">فراخوان‌های جشنواره</h2></div>
-        <a class="more-link" href="#" data-rv="up" data-d="2">همه فراخوان‌ها <i class="bi bi-arrow-left"></i></a>
+  <!-- ═══ ۲-۱۱ دربارهٔ جشنواره: کارت‌های پولاروید بالارونده (با اسکرول) ═══ -->
+  <section class="scene fx-scene" id="festabout" data-title="داستان جشنواره" style="--acc:#8b5cf6;--acc2:#ec4899" aria-label="دربارهٔ جشنواره">
+    <div class="fx-sticky">
+      <div class="orb orb-a loop" aria-hidden="true"></div><div class="orb orb-b loop" aria-hidden="true"></div>
+      <div class="fx-ghost ghost" aria-hidden="true">۱۳۶۶</div>
+      <div class="container">
+        <div class="fx-layout">
+          <div class="fx-copy">
+            <h2 class="fx-lead" id="fxLead" data-rv="up" data-d="2"></h2>
+            <div class="fx-stats" id="fxStats" data-rv="up" data-d="3"></div>
+            <p class="fx-hint" data-rv="up" data-d="4"><span class="fx-wheel loop" aria-hidden="true"></span><span id="fxHint"></span></p>
+            <ol class="fx-steps" id="fxSteps" aria-label="مراحل داستان جشنواره"></ol>
+          </div>
+          <div class="fx-stage" id="fxStage" role="group" aria-label="کارت‌های داستان جشنواره">
+            <div class="fx-ring loop" aria-hidden="true"></div>
+            <div class="fx-glow" aria-hidden="true"></div>
+            <div class="fx-deck" id="fxDeck"></div>
+            <div class="fx-counter" aria-hidden="true"><b id="fxNow">۰۱</b><span id="fxTotal">/ ۰۴</span><div class="fx-bar"><i id="fxBar"></i></div></div>
+          </div>
+        </div>
       </div>
-      <div id="callWrap"></div>
     </div>
   </section>
 
@@ -282,7 +332,7 @@
     <div class="container">
       <div class="pod-panel" data-rv="zoom">
         <div class="pod-dots" aria-hidden="true"></div>
-        <div class="pod-head"><span class="chip chip-dark"><i class="bi bi-mic"></i> رادیو خوارزمی</span><h2>صدایِ نوآوری</h2><p>گفت‌وگو با برگزیدگان، مخترعان و آینده‌پژوهان</p></div>
+        <div class="pod-head"><h2>صدایِ نوآوری</h2><p>گفت‌وگو با برگزیدگان، مخترعان و آینده‌پژوهان</p></div>
         <div class="row g-4 align-items-center">
           <div class="col-lg-7">
             <div class="pod-player">
@@ -302,7 +352,10 @@
               </div>
             </div>
           </div>
-          <div class="col-lg-5"><div id="epList"></div></div>
+          <div class="col-lg-5">
+            <div class="ep-head"><span><i class="bi bi-collection-play"></i> فهرست اپیزودها</span><span id="epCount"></span></div>
+            <div id="epList" role="list" aria-label="فهرست اپیزودها"></div>
+          </div>
         </div>
         <audio id="khAudio" preload="metadata"></audio>
       </div>
@@ -310,14 +363,17 @@
   </section>
 
   <!-- ═══ ۲-۱۳ حامیان: دو ردیف مارکی متقابل ═══ -->
-  <section class="scene" id="partners" data-title="حامیان و همکاران" style="--acc:#64748b;--acc2:#94a3b8">
+  <section class="scene mesh" id="partners" data-title="حامیان و همکاران" style="--acc:#6366f1;--acc2:#06b6d4">
     <div class="container">
-      <div class="shead justify-content-center text-center">
-        <div class="shead-t"><span class="chip" data-rv="up"><i class="bi bi-building"></i> همراهان</span><h2 data-rv="mask" data-d="1">حامیان و سازمان‌های همکار</h2></div>
+      <div class="shead shead-stack">
+        <div class="shead-t"><h2 data-rv="up" data-d="1">حامیان جشنواره</h2></div>
+        <p class="shead-sub" data-rv="up" data-d="2">سازمان‌ها و نهادهایی که مسیر نوآوری را همراهی می‌کنند</p>
       </div>
     </div>
-    <div class="sp-marquee" data-rv="fade" data-d="2"><div class="sp-row sp-r1 loop" id="spRow1"></div></div>
-    <div class="sp-marquee" data-rv="fade" data-d="3"><div class="sp-row sp-r2 loop" id="spRow2"></div></div>
+    <div class="sp-stage">
+      <div class="sp-marquee" data-rv="fade" data-d="2"><div class="sp-row sp-r1 loop" id="spRow1"></div></div>
+      <div class="sp-marquee sp-m2" data-rv="fade" data-d="3"><div class="sp-row sp-r2 loop" id="spRow2"></div></div>
+    </div>
   </section>
 
   <!-- ═══ ۲-۱۴ آمار: شمارنده + نشان‌های متحرک ═══ -->
@@ -325,10 +381,13 @@
     <div class="orb orb-a loop" aria-hidden="true"></div><div class="orb orb-b loop" aria-hidden="true"></div>
     <div class="container">
       <div class="shead">
-        <div class="shead-t"><span class="chip" data-rv="up"><i class="bi bi-bar-chart"></i> در یک نگاه</span><h2 data-rv="mask" data-d="1">ابعاد جشنواره در آینه آمار</h2></div>
-        <p class="shead-sub" data-rv="up" data-d="2">اعداد، روایتِ چهار دهه اعتماد علمی‌اند. <small>(نمونه — از data.js ویرایش کنید)</small></p>
+        <div class="shead-t"><h2 data-rv="mask" data-d="1">ابعاد جشنواره در آینه آمار</h2></div>
+        <p class="shead-sub" data-rv="up" data-d="2">اعداد، روایتِ چهار دهه اعتماد علمی‌اند.</p>
       </div>
-      <div id="statBand"></div>
+      <div class="impact-grid">
+        <article class="chart-card" id="statChart" data-rv="start" data-d="2" aria-label="نمودار تعداد طرح‌ها"></article>
+        <div id="statBand"></div>
+      </div>
     </div>
   </section>
 
@@ -356,8 +415,8 @@
           <h3 class="ft-h">دسترسی سریع</h3>
           <ul class="ft-links">
             <li><a href="#about" data-nav="#about">درباره جشنواره</a></li>
-            <li><a href="#winners" data-nav="#winners">برگزیدگان</a></li>
-            <li><a href="#calls" data-nav="#calls">فراخوان‌ها</a></li>
+            <li><a href="#winners" data-nav="#winners">برگزیدگان جشنواره‌ها</a></li>
+            <li><a href="#festabout" data-nav="#festabout">داستان جشنواره</a></li>
             <li><a href="#news" data-nav="#news">اخبار</a></li>
             <li><a href="#faq" data-nav="#faq">پرسش‌های متداول</a></li>
           </ul>
@@ -376,13 +435,34 @@
           <p class="ft-contact"><i class="bi bi-geo-alt"></i><span>بزرگراه آزادگان (مسیر شمال به جنوب)، احمد آباد مستوفی، بعد از میدان پارسا، انتهای خیابان انقلاب، سازمان پژوهش‌های علمی و صنعتی ایران، دفتر همکاری‌های علمی و بین‌المللی، دبیرخانه دائمی جشنواره بین‌المللی خوارزمی</span></p>
           <p class="ft-contact"><i class="bi bi-telephone"></i><a href="tel:+982156276038" dir="ltr">۰۲۱ ۵۶۲۷۶۰۳۸</a></p>
           <p class="ft-contact"><i class="bi bi-envelope"></i><a href="mailto:khwarizmi_intl@irost.org" dir="ltr">khwarizmi_intl@irost.org</a></p>
-          <a class="ft-map" href="https://maps.google.com/?q=سازمان پژوهش‌های علمی و صنعتی ایران" target="_blank" rel="noopener"><i class="bi bi-map"></i> مشاهده روی نقشه</a>
         </div>
+      </div>
+    </div>
+    <!-- ═══ نقشه موقعیت جشنواره ═══ -->
+    <div class="container foot-mapsec">
+      <div class="vm-card" id="venueCard" data-rv="up">
+        <iframe id="venueFrame" title="نقشهٔ موقعیت دبیرخانه جشنواره" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="vm-tint" aria-hidden="true"></div>
+        <div class="vm-beacon" aria-hidden="true"><span class="vm-ring loop"></span><span class="vm-ring r2 loop"></span><span class="vm-tag">جشنواره بین‌المللی خوارزمی</span></div>
+        <button type="button" class="vm-cover" id="vmCover" aria-label="فعال‌سازی نقشه برای جابه‌جایی و زوم"><span><i class="bi bi-hand-index"></i>برای جابه‌جایی و زوم کلیک کنید</span></button>
+        <div class="vm-ctrl">
+          <button type="button" id="vmHome" aria-label="بازگشت به مکان جشنواره" title="بازگشت به مکان جشنواره"><i class="bi bi-bullseye"></i></button>
+        </div>
+        <aside class="vm-panel">
+          <div class="vm-top">
+            <span class="vm-badge"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4 44 24 24 44 4 24Z" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="3"/></svg></span>
+            <div><span class="vm-eyebrow">موقعیت جشنواره</span><h4>دبیرخانه دائمی خوارزمی</h4></div>
+          </div>
+          <p class="vm-addr">تهران، بزرگراه آزادگان (مسیر شمال به جنوب)، احمدآباد مستوفی، بعد از میدان پارسا، انتهای خیابان انقلاب، سازمان پژوهش‌های علمی و صنعتی ایران</p>
+          <div class="vm-actions">
+            <a class="btn-kh vm-go" id="vmRoute" href="#" target="_blank" rel="noopener"><span>مسیریابی</span><i class="bi bi-sign-turn-right"></i></a>
+            <button type="button" class="vm-copy" id="vmCopy" aria-label="کپی نشانی"><i class="bi bi-clipboard"></i><span>کپی نشانی</span></button>
+          </div>
+        </aside>
       </div>
     </div>
     <div class="foot-bottom container">
       <span>© ۱۴۰۵ دبیرخانه دائمی جشنواره بین‌المللی خوارزمی — کلیه حقوق محفوظ است.</span>
-      <span class="fb-credit">طراحی و توسعه: <a href="#">تیم وب جشنواره</a></span>
     </div>
   </footer>
 
@@ -395,12 +475,27 @@
       <button type="button" class="kh-modal-x" data-bs-dismiss="modal" aria-label="بستن"><i class="bi bi-x-lg"></i></button>
       <div class="kh-modal-img"><img id="dImg" alt=""></div>
       <div class="modal-body">
-        <span class="chip" id="dChip"></span>
+        <span class="d-label" id="dChip"></span>
         <h3 id="dTitle"></h3>
         <p class="d-meta" id="dMeta"></p>
         <p id="dDesc"></p>
       </div>
       <div class="modal-footer"><a class="btn-kh" id="dLink" href="#"><span>صفحه کامل</span><i class="bi bi-arrow-left"></i></a><button class="btn-ghost" data-bs-dismiss="modal">بستن</button></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- مودال مشخصات برگزیده -->
+<div class="pm" id="person-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pm-title">
+  <div class="pm-card">
+    <button type="button" class="pm-close" aria-label="بستن">×</button>
+    <div class="pm-img" id="pm-img"></div>
+    <div class="pm-body">
+      <span class="eyebrow" id="pm-eyebrow"></span>
+      <h3 id="pm-title"></h3>
+      <p id="pm-text"></p>
+      <ul class="pm-details" id="pm-details"></ul>
     </div>
   </div>
 </div>
